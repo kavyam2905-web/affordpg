@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affordable PG Finder for Students</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>🏠 Affordable PG Finder</h1>
+            <p>Find student-friendly rooms directly managed by owners</p>
+            <button id="logout-btn" class="logout-btn" style="display:none;" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="owner-panel">
+            
+            <div id="auth-section" class="card">
+                <h2>Owner Portal</h2>
+                <p>Log in or sign up to list your PG rooms</p>
+                <div class="form-group">
+                    <input type="email" id="auth-email" placeholder="Your Email Address">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="auth-password" placeholder="Password">
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn" onclick="login()">Log In</button>
+                    <button class="btn btn-secondary" onclick="signup()">Sign Up as Owner</button>
+                </div>
+                <p id="auth-error" class="error-text"></p>
+            </div>
+
+            <div id="upload-section" class="card" style="display:none;">
+                <h2>Add Your PG Details</h2>
+                <form id="pg-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <input type="text" id="pg-name" placeholder="PG Name / Title" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="pg-price" placeholder="Price per month (e.g., ₹5000)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="pg-location" placeholder="Location / Address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Owner Profile Photo:</label>
+                        <input type="file" id="owner-photo" accept="image/*" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload PG / Room Photos:</label>
+                        <input type="file" id="pg-photos" accept="image/*" multiple required>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn btn-success">Publish PG Listing</button>
+                </form>
+                <p id="upload-status"></p>
+            </div>
+            
+        </div>
+
+        <div class="listings-panel">
+            <h2>Available PG Accommodations</h2>
+            <div id="listings-gallery" class="gallery-grid">
+                <p class="loading-text">Loading verified affordable PGs...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
